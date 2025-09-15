@@ -126,11 +126,6 @@ contract PioneDreamPair is ERC20, ERC20Permit {
 
     /// @notice Remove liquidity from the pool.
     function burn(address to) external returns (uint amount0, uint amount1) {
-        (uint112 _reserve0, uint112 _reserve1, ) = (
-            reserve0,
-            reserve1,
-            blockTimestampLast
-        );
         address _token0 = token0;
         address _token1 = token1;
         uint balance0 = IERC20(_token0).balanceOf(address(this));
