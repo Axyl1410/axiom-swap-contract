@@ -12,5 +12,9 @@
     "hardhat": "^3.0.5",
     "typescript": "~5.8.3",
     "viem": "^2.37.5"
+  },
+  "scripts": {
+    "source-chain": "anvil --port 8545 --chain-id 5001",
+    "target-chain": "anvil --port 9545 --chain-id 5002"
   }
 }
