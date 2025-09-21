@@ -17,7 +17,7 @@ const LOCAL_PK = normalizePk(process.env.PRIVATE_KEY) || DEFAULT_TEST_PK;
 const config: HardhatUserConfig = {
   plugins: [hardhatToolboxViemPlugin, hardhatAbiExporter],
   abiExporter: {
-    format: "full",
+    format: "typescript",
     runOnCompile: true,
     clear: true,
     path: "./types/abi",

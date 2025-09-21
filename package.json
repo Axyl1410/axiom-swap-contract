@@ -5,13 +5,13 @@
   "devDependencies": {
     "@nomicfoundation/hardhat-ignition": "^3.0.3",
     "@nomicfoundation/hardhat-toolbox-viem": "^5.0.0",
-    "@openzeppelin/contracts": "^5.0.2",
+    "@openzeppelin/contracts": "^5.4.0",
     "@solidstate/hardhat-abi-exporter": "^3.0.0",
-    "@types/node": "^22.18.1",
+    "@types/node": "^22.18.6",
     "forge-std": "github:foundry-rs/forge-std#v1.9.4",
-    "hardhat": "^3.0.5",
+    "hardhat": "^3.0.6",
     "typescript": "~5.8.3",
-    "viem": "^2.37.5"
+    "viem": "^2.37.7"
   },
   "scripts": {
     "source-chain": "anvil --port 8545 --chain-id 5001",

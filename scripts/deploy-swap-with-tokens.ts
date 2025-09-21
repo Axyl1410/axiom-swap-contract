@@ -1,4 +1,6 @@
+import { mkdirSync, writeFileSync } from "fs";
 import { network } from "hardhat";
+import { join } from "path";
 
 /*
  Deploy script for PioneDream DEX with 2 custom tokens and test swapping.
@@ -345,6 +347,80 @@ async function main() {
     `- Final price: 1 TokenA = ${finalReserves[1] / finalReserves[0]} TokenB`
   );
   console.log("\nPrice changes due to AMM mechanics and trading fees!");
+
+  // 12. Save addresses to JSON file
+  console.log("\n12. Saving addresses to JSON file...");
+
+  const deploymentData = {
+    network: "local", // You can change this based on your network
+    timestamp: new Date().toISOString(),
+    deployer: deployerAddr,
+    contracts: {
+      factory: factory.address,
+      router: router.address,
+      tokenA: tokenA.address,
+      tokenB: tokenB.address,
+      pair: pairAddress,
+    },
+    initialLiquidity: {
+      tokenAAmount: tokenAAmount.toString(),
+      tokenBAmount: tokenBAmount.toString(),
+      ratio: "1:10", // 1 TokenA = 10 TokenB
+    },
+    testSwaps: {
+      swap1: {
+        direction: "TokenA -> TokenB",
+        amount: "100 TokenA",
+        expectedOutput: expectedOutput.toString(),
+      },
+      swap2: {
+        direction: "TokenB -> TokenA",
+        amount: "500 TokenB",
+        expectedOutput: expectedReverseOutput.toString(),
+      },
+    },
+    finalState: {
+      reserve0: finalReserves[0].toString(),
+      reserve1: finalReserves[1].toString(),
+      finalPrice: `${finalReserves[1] / finalReserves[0]} TokenB per TokenA`,
+    },
+    usage: {
+      swapPath: [tokenA.address, tokenB.address],
+      reverseSwapPath: [tokenB.address, tokenA.address],
+      deadline: deadline.toString(),
+      slippage: "5%",
+    },
+  };
+
+  // Create deployments directory if it doesn't exist
+  const deploymentsDir = join(process.cwd(), "deployments");
+  try {
+    mkdirSync(deploymentsDir, { recursive: true });
+  } catch (e) {
+    // Directory already exists
+  }
+
+  const fileName = `deployment-${Date.now()}.json`;
+  const filePath = join(deploymentsDir, fileName);
+
+  writeFileSync(filePath, JSON.stringify(deploymentData, null, 2));
+  console.log(`Addresses saved to: ${filePath}`);
+
+  // Also save a latest.json for easy access
+  const latestPath = join(deploymentsDir, "latest.json");
+  writeFileSync(latestPath, JSON.stringify(deploymentData, null, 2));
+  console.log(`Latest deployment saved to: ${latestPath}`);
+
+  console.log("\n📄 Deployment Data Summary:");
+  console.log("==========================");
+  console.log(`Factory: ${factory.address}`);
+  console.log(`Router: ${router.address}`);
+  console.log(`TokenA: ${tokenA.address}`);
+  console.log(`TokenB: ${tokenB.address}`);
+  console.log(`Pair: ${pairAddress}`);
+  console.log(`\nFiles created:`);
+  console.log(`- ${filePath}`);
+  console.log(`- ${latestPath}`);
 }
 
 main().catch((e) => {
