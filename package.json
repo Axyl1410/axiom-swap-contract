@@ -15,6 +15,7 @@
   },
   "scripts": {
     "source-chain": "anvil --port 8545 --chain-id 5001",
-    "target-chain": "anvil --port 9545 --chain-id 5002"
+    "target-chain": "anvil --port 9545 --chain-id 5002",
+    "deploy-target": "hardhat run scripts/deploy-swap-with-tokens.ts --network localTarget"
   }
 }
